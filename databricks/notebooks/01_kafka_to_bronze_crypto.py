@@ -1,9 +1,27 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "5"
+# ///
+kafka_bootstrap_servers = dbutils.secrets.get(
+    scope="crypto-secrets",
+    key="CONFLUENT_BOOTSTRAP_SERVERS"
+)
 
-kafka_bootstrap_servers = "<CONFLUENT_BOOTSTRAP_SERVERS>"
-kafka_topic = "crypto_prices"
-kafka_api_key = "<CONFLUENT_API_KEY>"
-kafka_api_secret = "<CONFLUENT_API_SECRET>"
+kafka_topic = dbutils.secrets.get(
+    scope="crypto-secrets",
+    key="CONFLUENT_TOPIC"
+)
+
+kafka_api_key = dbutils.secrets.get(
+    scope="crypto-secrets",
+    key="CONFLUENT_API_KEY"
+)
+
+kafka_api_secret = dbutils.secrets.get(
+    scope="crypto-secrets",
+    key="CONFLUENT_API_SECRET"
+)
 
 kafka_jaas_config = (
     'kafkashaded.org.apache.kafka.common.security.plain.PlainLoginModule required '
