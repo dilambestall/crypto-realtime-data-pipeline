@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: crypto
+    catalog: workspace
+    schema: crypto
+    description: Databricks tables created by the Bronze, Silver, and Gold notebooks.
+    tables:
+      - name: silver_crypto_prices
+        description: Cleaned event-level crypto price data.
+        columns:
+          - name: symbol
+            tests:
+              - not_null
+          - name: price
+            tests:
+              - not_null
+          - name: volume
+            tests:
+              - not_null
+          - name: event_time
+            tests:
+              - not_null
+
+      - name: gold_crypto_price_latest
+        description: Latest crypto price per symbol.
+        columns:
+          - name: symbol
+            tests:
+              - not_null
+              - unique
+          - name: latest_price
+            tests:
+              - not_null
+          - name: latest_event_time
+            tests:
+              - not_null
+
+      - name: gold_crypto_price_1m
+        description: One-minute crypto price and volume aggregate.
+        columns:
+          - name: symbol
+            tests:
+              - not_null
+          - name: minute_time
+            tests:
+              - not_null
+          - name: trade_count
+            tests:
+              - not_null
+          - name: total_volume
+            tests:
+              - not_null

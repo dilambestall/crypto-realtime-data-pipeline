@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: mart_symbol_latest_price
+    description: Latest available crypto price per symbol for BI dashboards.
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+          - unique
+      - name: latest_price
+        tests:
+          - not_null
+      - name: latest_event_time
+        tests:
+          - not_null
+
+  - name: mart_volume_by_minute
+    description: Minute-level crypto price and volume mart for BI trend charts.
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: minute_time
+        tests:
+          - not_null
+      - name: trade_count
+        tests:
+          - not_null
+      - name: total_volume
+        tests:
+          - not_null
+
+  - name: mart_crypto_market_overview
+    description: Symbol-level market overview mart combining latest price and minute-level volume summary.
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+          - unique
+      - name: latest_price
+        tests:
+          - not_null
+      - name: latest_event_time
+        tests:
+          - not_null
+      - name: total_trade_count
+        tests:
+          - not_null
+      - name: total_volume
+        tests:
+          - not_null

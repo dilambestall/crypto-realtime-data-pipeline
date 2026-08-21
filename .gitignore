@@ -4,3 +4,15 @@ __pycache__/
 *.pyc
 .DS_Store
 data/raw/
+
+# Airflow runtime files
+airflow/logs/
+airflow/dags/__pycache__/
+airflow/plugins/__pycache__/
+airflow/config/
+
+# dbt runtime artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
