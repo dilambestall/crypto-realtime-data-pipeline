@@ -11,7 +11,7 @@ from websocket import WebSocketApp
 load_dotenv()
 
 BOOTSTRAP_SERVERS = os.getenv("CONFLUENT_BOOTSTRAP_SERVERS")
-TOPIC = os.getenv("CONFLUENT_TOPIC", "crypto_prices")
+TOPIC = os.getenv("CONFLUENT_TOPIC", "crypto-prices")
 API_KEY = os.getenv("CONFLUENT_API_KEY")
 API_SECRET = os.getenv("CONFLUENT_API_SECRET")
 
